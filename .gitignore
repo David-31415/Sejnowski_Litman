@@ -20,5 +20,5 @@ Chessformer_Platonic_Representation_Hypothesis.md
 paper/
 .claude/
 tables/
-figures/checkpoints_grid.*
-figures/probe_auc_against_strength.*
+figures/*
+!figures/blunder_probes.png

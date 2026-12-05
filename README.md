@@ -2,7 +2,7 @@
 
 David Litman and Terrence J. Sejnowski. arXiv link to come.
 
-The code, data and dataset release for the paper. It tests the Platonic representation hypothesis on public chess networks that differ in training data, training objective, architecture and size, using [chessformer_lens](https://github.com/chessformer-lens/chessformer_lens).
+The code, data and dataset release for the paper. It takes up the Platonic representation hypothesis on public chess networks that differ in training data, training objective, architecture and size.
 
 ![Blunder Probes](figures/blunder_probes.png)
 
@@ -16,8 +16,7 @@ The code, data and dataset release for the paper. It tests the Platonic represen
 | `data/positions.json` | The 3,000 positions used for representational alignment, stitching and playing strength. |
 | `data/labels_sample0.json` | Stockfish's loss in pawns for every legal move of the 1,000 scored positions. |
 | `data/lc0_moves_1858.json` | Leela's move order, needed to read T60's output. |
-| `data/lichess_blunder_dataset.json` | The Lichess Blunder Dataset: 12,500 human blunders, each with Stockfish's loss for every legal move in the position. |
-| `figures/` | The paper's figures, as PNG and PDF. |
+| `data/lichess_blunder_dataset.json` | **The Lichess Blunder Dataset** |
 | `requirements.txt` | The Python packages the notebook needs. |
 
 Running the notebook takes Python 3.12, then `pip install -r requirements.txt`. 
