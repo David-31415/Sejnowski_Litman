@@ -1,6 +1,6 @@
 # All Strong Chess Models are Alike: Evidence for the Platonic Representation Hypothesis in Chess AI
 
-David Litman and [Terrence J. Sejnowski](https://www.salk.edu/scientist/terrence-sejnowski/). arXiv link to come.
+[David Litman](https://davidlitman.com) and [Terrence J. Sejnowski](https://www.salk.edu/scientist/terrence-sejnowski/). arXiv link to come.
 
 The code, data and dataset release for the paper. It takes up the Platonic representation hypothesis on public chess networks that differ in training data, training objective, architecture and size.
 
@@ -19,7 +19,7 @@ The code, data and dataset release for the paper. It takes up the Platonic repre
 | `data/lichess_blunder_dataset.json` | **The Lichess Blunder Dataset** |
 | `requirements.txt` | The Python packages the notebook needs. |
 
-Running the notebook takes Python 3.12, then `pip install -r requirements.txt`. 
+Running the notebook takes Python 3.12, then `pip install -r requirements.txt`. [Stockfish](https://stockfishchess.org) and [lc0](https://lczero.org) must be installed; their paths are set in the notebook and at the top of `onnx_torch.py`. Maia-3, Leela T82, Leela BT4 and Searchless download themselves on first use. The T82 training checkpoints, the T60 networks and [DSC-150M](https://huggingface.co/ChessDS/DSC-150M-FEN) have to be placed in `~/.cache/chessformer_lens/` by hand. The first cells rebuild the blunder files by mining a month of Lichess games and labelling every legal move with Stockfish, which takes a long time.
 
 ## The Lichess Blunder Dataset
 
