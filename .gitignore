@@ -1,0 +1,24 @@
+cache/
+blunder_labels.json
+gen_fens.json
+move_labels.json
+blunder_candidates.json
+
+.venv/
+
+prh_explore/
+
+# not for publication, or machine clutter
+.DS_Store
+__pycache__/
+.vscode/
+background/
+notes.md
+Memo*.pdf
+chunking.ipynb
+Chessformer_Platonic_Representation_Hypothesis.md
+paper/
+.claude/
+tables/
+figures/checkpoints_grid.*
+figures/probe_auc_against_strength.*

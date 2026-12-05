@@ -1,0 +1,19 @@
+# Python 3.12. These are the versions the notebook was last run with.
+torch==2.14.1
+numpy==2.2.6
+pandas==2.3.3
+matplotlib==3.10.9
+chess==1.11.2
+scikit-learn==1.7.2
+scipy==1.15.3
+tqdm==4.70.1
+onnx==1.23.2
+safetensors==0.8.0
+zstandard==0.25.0
+requests==2.34.2
+tensorstore==0.1.78
+huggingface_hub==2.2.0
+ipykernel==6.29.5
+# the interpretability toolkit, and the Maia-3 package it loads Maia through
+chessformer_lens @ git+https://github.com/chessformer-lens/chessformer_lens.git@077c970a9481a33407232be48d52dc7cf6a919fc
+maia3 @ https://github.com/CSSLab/maia3/archive/1e13597c42d4858b7cfd7cfdae01e297263364b2.zip
