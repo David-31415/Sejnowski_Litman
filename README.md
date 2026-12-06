@@ -2,7 +2,7 @@
 
 [David Litman](https://davidlitman.com) and [Terrence J. Sejnowski](https://www.salk.edu/scientist/terrence-sejnowski/). arXiv link to come.
 
-The code, data and dataset release for the paper. It takes up the Platonic representation hypothesis on public chess networks that differ in training data, training objective, architecture and size.
+The code, data and dataset release for the paper. It takes up the Platonic representation hypothesis on public chess networks that differ in training data, training objective, tokenization scheme, architecture, and size.
 
 ![Blunder Probes](figures/blunder_probes.png)
 
