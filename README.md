@@ -1,4 +1,4 @@
-# All Strong Chess Models are Alike: Evidence for the Platonic Representation Hypothesis in Chess AI
+# All Strong Chess AIs Are Alike: Evidence for the Platonic Representation Hypothesis
 
 [David Litman](https://davidlitman.com) and [Terrence J. Sejnowski](https://www.salk.edu/scientist/terrence-sejnowski/). arXiv link to come.
 
