@@ -1,6 +1,6 @@
 # [All Strong Chess AIs Are Alike: Evidence for the Platonic Representation Hypothesis](https://arxiv.org/abs/2612.09309) 📄
 
-[David Litman](https://davidlitman.com) and [Terrence J. Sejnowski](https://www.salk.edu/scientist/terrence-sejnowski/). arXiv link to come.
+[David Litman](https://davidlitman.com) and [Terrence J. Sejnowski](https://www.salk.edu/scientist/terrence-sejnowski/).
 
 The code, data and dataset release for the paper. It takes up the Platonic representation hypothesis on public chess networks that differ in training data, training objective, tokenization scheme, architecture, and size.
 
