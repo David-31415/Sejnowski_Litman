@@ -6,6 +6,7 @@ https://github.com/ChessDS/chessds-dsc. Weights: https://huggingface.co/ChessDS/
 ~/.cache/chessformer_lens/dsc/. Written by Claude.
 """
 import json
+import re
 from contextlib import contextmanager
 from pathlib import Path
 from types import SimpleNamespace
@@ -145,9 +146,13 @@ class DSCModel(nn.Module):
         return self.policy(self.ln_f(x))
 
 
-# (64, 104) tokens of one white-to-move position, token i = square i: the single board fills all 8 history slots
+# (64, 104) tokens of one position in the mover's frame: token i = square i when White is to move, and the
+# vertically flipped square with the colors swapped when Black is, as upstream. The single board fills all 8
+# history slots.
 def tokens_of(board):
-    assert board.turn == chess.WHITE, f"{board.fen()}: only white-to-move positions are encoded"
+    halfmove_clock = board.halfmove_clock
+    if board.turn == chess.BLACK:
+        board = board.mirror()
     planes = np.zeros((64, 12), dtype=np.uint8)
     column = 0
     for color in [chess.WHITE, chess.BLACK]:
@@ -163,7 +168,7 @@ def tokens_of(board):
     tokens[:, 99] = board.has_queenside_castling_rights(chess.BLACK)
     if board.ep_square is not None and board.has_legal_en_passant():
         tokens[board.ep_square, 100] = 1
-    tokens[:, 103] = min(board.halfmove_clock, 100)
+    tokens[:, 103] = min(halfmove_clock, 100)
     return tokens
 
 
@@ -171,11 +176,15 @@ class DSCEngine:
     """DSC with the chessformer_lens calls the Platonic cells use, and nothing else.
 
     engine = DSCEngine("150m")
-    engine.readout_points()             [(hook name, "m0"), (hook name, "m1"), ...], one per layer
+    engine.readout_points()             [(hook name, "e"), (hook name, "m0"), (hook name, "m1"), ...]: the input
+                                        projection, then one per layer
     engine._forward_batch(boards, elo)  policy logits (B, 16384); each layer's output (B, 64, width) lands in
                                         engine._activations[hook name]
     engine.evaluate_batch(boards, elo)  [{"policy": [(uci, p), ...] best first}, ...]
-    engine.move_info(board, uci)        {"idx": the move's place in the logits}
+    engine.move_info(board, move)       {"uci", "idx", "from", "to"}: the move, given as san or uci, its place in
+                                        the logits, and its two squares as token indices (mirrored for Black)
+    engine.move_tokens(boards, moves)   {step: (n_moves, 2 · width)}: each move's from-square token and to-square
+                                        token end to end, as chessformer_lens gives
     engine.hook_points[hook name]       the layer, for register_forward_hook(engine._patch_hook(replace))
 
     elo = None gives the rating the weights were tuned at (2578). Time control, rating system and venue are fixed
@@ -195,6 +204,8 @@ class DSCEngine:
         self.hook_points = {}
         self._activations = {}
         self._capture = True
+        self.hook_points["in_proj"] = self.model.in_proj
+        self.model.in_proj.register_forward_hook(self._capture_hook("in_proj"))
         for layer, block in enumerate(self.model.blocks):
             hook_name = f"block_{layer:02d}"
             self.hook_points[hook_name] = block
@@ -221,7 +232,7 @@ class DSCEngine:
             self._capture = True
 
     def readout_points(self):
-        return [(f"block_{layer:02d}", f"m{layer}") for layer in range(self.arch.n_layers)]
+        return [("in_proj", "e")] + [(f"block_{layer:02d}", f"m{layer}") for layer in range(self.arch.n_layers)]
 
     def _forward_batch(self, boards, elo=None):
         if elo is None:
@@ -230,9 +241,32 @@ class DSCEngine:
         with torch.no_grad():
             return self.model(tokens, elo, CLASSICAL, FIDE, OTB)
 
-    def move_info(self, board, uci):
-        move = chess.Move.from_uci(uci)
-        return {"idx": (move.from_square * 64 + move.to_square) * 4 + PROMO_CODE[move.promotion]}
+    def move_info(self, board, move):
+        # san or uci, as chessformer_lens takes either
+        if re.fullmatch(r"[a-h][1-8][a-h][1-8][qrbn]?", move):
+            move = chess.Move.from_uci(move)
+        else:
+            move = board.parse_san(move)
+        sq_from, sq_to = move.from_square, move.to_square
+        if board.turn == chess.BLACK:
+            sq_from, sq_to = chess.square_mirror(sq_from), chess.square_mirror(sq_to)
+        return {"uci": move.uci(), "idx": (sq_from * 64 + sq_to) * 4 + PROMO_CODE[move.promotion],
+                "from": sq_from, "to": sq_to}
+
+    def move_tokens(self, boards, moves, elo=None):
+        board_of, sq_from, sq_to = [], [], []
+        for row, (board, board_moves) in enumerate(zip(boards, moves)):
+            for san in board_moves:
+                info = self.move_info(board, san)
+                board_of.append(row)
+                sq_from.append(info["from"])
+                sq_to.append(info["to"])
+        self._forward_batch(boards, elo)
+        tokens = {}
+        for hook_name, step in self.readout_points():
+            activation = self._activations[hook_name].float().cpu()
+            tokens[step] = torch.cat([activation[board_of, sq_from], activation[board_of, sq_to]], dim=-1)
+        return tokens
 
     def evaluate_batch(self, boards, elo=None):
         logits = self._forward_batch(boards, elo).float().cpu()
