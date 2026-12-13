@@ -22,3 +22,4 @@ paper/
 tables/
 figures/*
 !figures/blunder_probes.png
+!figures/stitching_film_v2.gif
