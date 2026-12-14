@@ -1,6 +1,6 @@
 # All Strong Chess AIs Are Alike: Evidence for the Platonic Representation Hypothesis
 
-[## Paper 📄](https://arxiv.org/abs/2612.09309) 
+[##Paper 📄](https://arxiv.org/abs/2612.09309) 
 
 [David Litman](https://davidlitman.com) and [Terrence J. Sejnowski](https://www.salk.edu/scientist/terrence-sejnowski/).
 
