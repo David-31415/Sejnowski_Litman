@@ -5,6 +5,7 @@
 The code, data and dataset release for the paper. It takes up the Platonic representation hypothesis on public chess networks that differ in training data, training objective, tokenization scheme, architecture, and size.
 
 ![Stitching Leela CNN into Leela T82](figures/stitching_film_v2.gif)
+
 *One result, that we can stitch two halves of a CNN and Transformer chess model and still have a strong engine*
 
 ## Files
