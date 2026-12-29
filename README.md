@@ -6,6 +6,7 @@ The code, data and dataset release for the paper. It takes up the Platonic repre
 ![Stitching Leela CNN into Leela T82](figures/stitching_film_v2.gif)
 
 *One result, that we can stitch two halves of a CNN and Transformer chess model and still have a strong engine*
+*One result, that we can stitch two halves of a CNN and Transformer chess model and still have a strong engine*
 
 ## Files
 
@@ -23,6 +24,7 @@ The code, data and dataset release for the paper. It takes up the Platonic repre
 Running the notebook takes Python 3.12, then `pip install -r requirements.txt`. [Stockfish](https://stockfishchess.org) and [lc0](https://lczero.org) must be installed; their paths are set in the notebook and at the top of `onnx_torch.py`. Maia-3, Leela T82, Leela BT4 and Searchless download themselves on first use. The T82 training checkpoints, the T60 networks and [DSC-150M](https://huggingface.co/ChessDS/DSC-150M-FEN) have to be placed in `~/.cache/chessformer_lens/` by hand. The first cells rebuild the blunder files by mining a month of Lichess games and labelling every legal move with Stockfish, which takes a long time.
 
 ## The Lichess Blunder Dataset
+**Also available on Hugging Face @ https://huggingface.co/datasets/davidlitman/lichess-blunder-dataset.**
 **Also available on Hugging Face @ https://huggingface.co/datasets/davidlitman/lichess-blunder-dataset.**
 
 `data/lichess_blunder_dataset.json` holds 12,500 blunders played by humans in rated Lichess blitz games, 2,500 in each of five rating bands (under 1000, 1000-1400, 1400-1800, 1800-2200, 2200+). Each one comes with Stockfish's loss in pawns for every legal move in the position, so a blunder can be compared with the good moves it was chosen over.
