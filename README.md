@@ -1,16 +1,15 @@
-# [All Strong Chess AIs Are Alike: Evidence for the Platonic Representation Hypothesis](https://arxiv.org/abs/2612.09309) 📄
-
-[David Litman](https://davidlitman.com) and [Terrence J. Sejnowski](https://www.salk.edu/scientist/terrence-sejnowski/). arXiv link to come.
+# All Strong Chess AIs Are Alike: Evidence for the Platonic Representation Hypothesis | [Paper](https://arxiv.org/abs/2612.09309)
+[David Litman](https://davidlitman.com) and [Terrence J. Sejnowski](https://www.salk.edu/scientist/terrence-sejnowski/)
 
 The code, data and dataset release for the paper. It takes up the Platonic representation hypothesis on public chess networks that differ in training data, training objective, tokenization scheme, architecture, and size.
 
 ![Stitching Leela CNN into Leela T82](figures/stitching_film_v2.gif)
 
-![Blunder Probes](figures/blunder_probes.png)
+*One result, that we can stitch two halves of a CNN and Transformer chess model and still have a strong engine*
 
 ## Files
 
-| File | What it is |
+| File | Description |
 |---|---|
 | `Chessformer_Platonic_Representation_Hypothesis.ipynb` | The notebook. Every figure and number in the paper comes from it. |
 | `onnx_torch.py` | Runs Leela T60, a convolutional network that chessformer_lens does not build, from lc0's own ONNX export. |
@@ -24,6 +23,7 @@ The code, data and dataset release for the paper. It takes up the Platonic repre
 Running the notebook takes Python 3.12, then `pip install -r requirements.txt`. [Stockfish](https://stockfishchess.org) and [lc0](https://lczero.org) must be installed; their paths are set in the notebook and at the top of `onnx_torch.py`. Maia-3, Leela T82, Leela BT4 and Searchless download themselves on first use. The T82 training checkpoints, the T60 networks and [DSC-150M](https://huggingface.co/ChessDS/DSC-150M-FEN) have to be placed in `~/.cache/chessformer_lens/` by hand. The first cells rebuild the blunder files by mining a month of Lichess games and labelling every legal move with Stockfish, which takes a long time.
 
 ## The Lichess Blunder Dataset
+**Also available on Hugging Face @ https://huggingface.co/datasets/davidlitman/lichess-blunder-dataset.**
 
 `data/lichess_blunder_dataset.json` holds 12,500 blunders played by humans in rated Lichess blitz games, 2,500 in each of five rating bands (under 1000, 1000-1400, 1400-1800, 1800-2200, 2200+). Each one comes with Stockfish's loss in pawns for every legal move in the position, so a blunder can be compared with the good moves it was chosen over.
 
@@ -39,10 +39,4 @@ blunders = json.load(open("data/lichess_blunder_dataset.json"))["blunders"]
 
 The code is under the MIT license (`LICENSE`), except `dsc_engine.py`, which is re-typed from chessds-dsc and stays under GPL-3.0 (`LICENSE-GPL-3.0`). The Lichess Blunder Dataset and the position files in `data/` are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (`data/LICENSE`).
 
-## What comes next
 
-NeuroAI, Chunking, and Terry's hypothesis that attention plays the role the striatum and basal ganglia play over the cortex.
-
-> "Transformers only predict the next word.  This is enough to download the world's knowledge.  
-> The Basal Ganglia only predicts the next reward.  This is enough to download all the experiences of a lifetime."  
-> — Terry Sejnowski
